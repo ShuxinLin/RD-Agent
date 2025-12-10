@@ -156,6 +156,7 @@ task_gen:
       - The pipeline must **NOT** use progress bars (e.g., `tqdm`) in the submission code.
       - Reiterate: **DO NOT** use the sample submission file to extract test indices or any other information beyond the required column names and format for the output file.
       - Ensure no features are inadvertently excluded during processing.
+      - Suppress all Python warnings (especially for LightGBM warnings).
     5. **Preferred Technologies & Methodological Notes**:
       - Tabular tasks: Default to LightGBM (LGB) as first choice. Use XGBoost (XGB) or CatBoost if the dataset involves time dependencies, sparse features, or heavy categorical interactions. Neural models (e.g., TabNet, FT-Transformer) can be added if the hypothesis explicitly requires them, but are not default.
       - NLP tasks: Default to deBERTa V3 (Base or Large) if no other model is mandated by hypothesis. For classification or regression, prefer fine-tuning pretrained deBERTa models. Use lighter models (e.g., RoBERTa-base, BERT-base) if compute is limited. Use generative models (e.g., T5, GPT-style) only when required (e.g., summarization, generation).

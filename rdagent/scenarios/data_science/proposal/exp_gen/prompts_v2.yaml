@@ -696,6 +696,7 @@ task_gen:
       - The pipeline must **NOT** use progress bars (e.g., `tqdm`) in the submission code.
       - **CRITICAL: DO NOT read or access the sample_submission.csv file in the code. Instead, extract column names and format requirements from the '====== Submission Format ======' section in the Competition Scenario Description.**
       - Ensure no features are inadvertently excluded during processing.
+      - Suppress all Python warnings (especially for LightGBM warnings).
     5. **General Data Science Considerations**:
       - Design for scalability.
       - Handle missing values and outliers appropriately as guided by the hypothesis or SOTA.

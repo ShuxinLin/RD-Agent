@@ -151,6 +151,8 @@ class LiteLLMAPIBackend(APIBackend):
 
         complete_kwargs = self.get_complete_kwargs()
         model = complete_kwargs["model"]
+        if "gpt-5" in model:
+            complete_kwargs['temperature'] = 1.0
 
         response = completion(
             messages=messages,
